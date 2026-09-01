@@ -12,3 +12,5 @@ for port in porta:
 
     if code == 0:
         print(f"A porta {port} está aberta.")
+    else:
+        print(f"A porta {port} está fechada.")
