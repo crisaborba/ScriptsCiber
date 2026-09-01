@@ -14,4 +14,12 @@ for subdominio in subdominios:
         for ipval in result:
             print(sub_alvo, "-->", ipval.to_text())
     except dns.resolver.NXDOMAIN:
-        pass
+        continue
+    except dns.resolver.NoAnswer:
+        continue
+    except dns.resolver.Timeout:
+        print(f"Timeout ao tentar resolver {sub_alvo}")
+        continue
+    except dns.exception.DNSException as e:
+        print(f"Erro ao tentar resolver {sub_alvo}: {e}")
+        continue
